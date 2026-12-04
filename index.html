@@ -61,21 +61,28 @@
           <!-- Pilihan Menu -->
           <div
             id="contact-menu"
-            class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50"
+            class="hidden absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50"
           >
             <a
               href="https://www.linkedin.com/in/maulanaaz"
               target="_blank"
-              class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
+              class="flex items-center justify-between px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
             >
               <span class="font-medium">LinkedIn</span>
+              <span class="text-xs text-slate-400">&rarr;</span>
             </a>
-            <a
-              href="mailto:maulanazulfikarrz@gmail.com"
-              class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
+
+            <button
+              type="button"
+              onclick="copyEmail('maulanazulfikarrz@gmail.com')"
+              class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition border-t border-slate-100"
             >
-              <span class="font-medium">Email Me</span>
-            </a>
+              <div class="flex items-center justify-between">
+                <span class="font-medium">Email</span>
+                <span id="copy-status" class="text-[11px] font-semibold text-blue-600">Click to copy</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 truncate">maulanazulfikarrz@gmail.com</p>
+            </button>
           </div>
         </div>
     </div>
@@ -560,7 +567,20 @@
       const menu = document.getElementById('contact-menu');
       menu.classList.toggle('hidden');
     }
+    function copyEmail(email) {
+      navigator.clipboard.writeText(email).then(() => {
+        const status = document.getElementById('copy-status');
+        status.textContent = 'Copied! ✓';
+        status.classList.remove('text-blue-600');
+        status.classList.add('text-emerald-600');
 
+        setTimeout(() => {
+          status.textContent = 'Click to copy';
+          status.classList.remove('text-emerald-600');
+          status.classList.add('text-blue-600');
+        }, 2000);
+      });
+    }
     document.addEventListener('click', (e) => {
       const dropdown = document.getElementById('contact-dropdown');
       const menu = document.getElementById('contact-menu');
