@@ -44,11 +44,40 @@
         <a href="#" class="hover:text-blue-700 transition">Home</a>
         <a href="#projects" class="hover:text-blue-700 transition">Projects</a>
         <a href="https://github.com/Maulanaaz" target="_blank" class="hover:text-blue-700 transition">GitHub</a>
-        <a href="https://www.linkedin.com/in/maulanaaz" target="_blank"
-           class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition shadow-sm">
-          Contact Me
-        </a>
       </div>
+      <!-- Contact Dropdown -->
+        <div class="relative" id="contact-dropdown">
+          <button
+            type="button"
+            onclick="toggleContactMenu()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition shadow-sm"
+          >
+            <span>Contact Me</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- Pilihan Menu -->
+          <div
+            id="contact-menu"
+            class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50"
+          >
+            <a
+              href="https://www.linkedin.com/in/maulanaaz"
+              target="_blank"
+              class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
+            >
+              <span class="font-medium">LinkedIn</span>
+            </a>
+            <a
+              href="mailto:maulanazulfikarrz@gmail.com"
+              class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition"
+            >
+              <span class="font-medium">Email Me</span>
+            </a>
+          </div>
+        </div>
     </div>
   </nav>
 
@@ -526,6 +555,18 @@
 
       document.getElementById('project-count').textContent = `Showing ${visibleCount} Project${visibleCount > 1 ? 's' : ''}`;
     }
+    function toggleContactMenu() {
+      const menu = document.getElementById('contact-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('contact-dropdown');
+      const menu = document.getElementById('contact-menu');
+      if (dropdown && !dropdown.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
   </script>
 </body>
 </html>
