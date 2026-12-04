@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maulana Zulfikar Aziz | Data & AI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .corp-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease;
+    }
+    .corp-card:hover {
+      border-color: #1d4ed8;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      transform: translateY(-3px);
+    }
+    .sidebar-btn.active {
+      background: #eff6ff;
+      border-left: 3px solid #1d4ed8;
+      color: #1e40af;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center font-bold text-white text-sm tracking-wide">
+          MZ
+        </div>
+        <span class="font-bold tracking-tight text-slate-900 text-sm uppercase">Maulana Zulfikar</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#" class="hover:text-blue-700 transition">Home</a>
+        <a href="#projects" class="hover:text-blue-700 transition">Projects</a>
+        <a href="https://github.com/Maulanaaz" target="_blank" class="hover:text-blue-700 transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/maulanaaz" target="_blank"
+           class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold transition shadow-sm">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered Hero Section -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-6 pt-12 pb-8 text-center">
+      <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-blue-800 uppercase bg-blue-50 border border-blue-200 rounded-full">
+        Data Analytics • Business Intelligence • Applied AI
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 uppercase">
+        MAULANA ZULFIKAR AZIZ
+      </h1>
+      <p class="mt-4 text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Mathematics Graduate &amp; Data Analyst Intern specializing in Business Intelligence,
+        Machine Learning, Data Engineering, and AI-Powered Analytics Automation.
+      </p>
+
+      <!-- Tech Stack -->
+      <div class="mt-6 flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">Python</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">SQL &amp; BigQuery</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">Power BI (DAX)</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">Looker Studio</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">Streamlit</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">XGBoost &amp; Scikit-learn</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">PyTorch &amp; TensorFlow</span>
+        <span class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">Excel &amp; Power Pivot</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="#projects"
+           class="px-6 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition shadow-sm">
+          Explore Projects
+        </a>
+        <a href="https://www.linkedin.com/in/maulanaaz" target="_blank"
+           class="px-6 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-semibold transition">
+          LinkedIn Profile
+        </a>
+        <a href="https://github.com/Maulanaaz" target="_blank"
+           class="px-6 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-semibold transition">
+          GitHub
+        </a>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <div class="mt-10 flex justify-center">
+        <a href="#projects" class="group inline-flex flex-col items-center text-slate-400 hover:text-blue-700 transition">
+          <span class="text-[11px] font-semibold uppercase tracking-widest mb-1.5">Scroll down to explore</span>
+          <svg class="w-5 h-5 animate-bounce text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Sidebar + Projects Grid -->
+  <main id="projects" class="max-w-7xl w-full mx-auto px-6 py-12 flex-1">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- Left Sidebar Filter -->
+      <aside class="lg:w-56 shrink-0">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 lg:sticky lg:top-24 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-3">Categories</p>
+          <div class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+            <button onclick="filterProjects('all', this)" class="sidebar-btn active text-left px-3 py-2.5 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+              All Projects
+            </button>
+            <button onclick="filterProjects('bi', this)" class="sidebar-btn text-left px-3 py-2.5 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+              Business Intelligence
+            </button>
+            <button onclick="filterProjects('ds', this)" class="sidebar-btn text-left px-3 py-2.5 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+              Data Science
+            </button>
+            <button onclick="filterProjects('de', this)" class="sidebar-btn text-left px-3 py-2.5 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+              Data Engineering
+            </button>
+            <button onclick="filterProjects('ai', this)" class="sidebar-btn text-left px-3 py-2.5 rounded-md text-sm text-slate-600 hover:bg-slate-50 transition whitespace-nowrap">
+              Deep Learning &amp; AI
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Content Area -->
+      <section class="flex-1">
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Featured Projects</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Click any project card to view executive summary &amp; key impact.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="project-count" class="px-3 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-medium text-slate-600">
+              Showing 6 Projects
+            </span>
+            <a href="https://github.com/Maulanaaz?tab=repositories" target="_blank"
+               class="px-3 py-1.5 rounded-md bg-white hover:border-blue-600 border border-slate-200 text-xs font-semibold text-blue-700 transition">
+              All Repos &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 3-Column Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article data-category="bi" onclick="openModal('sales-dashboard')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                <span>Sales Overview</span>
+                <span class="text-emerald-600 font-semibold">Looker Studio</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <rect x="10" y="45" width="16" height="40" rx="2" fill="#93c5fd"/>
+                <rect x="34" y="30" width="16" height="55" rx="2" fill="#3b82f6"/>
+                <rect x="58" y="38" width="16" height="47" rx="2" fill="#60a5fa"/>
+                <rect x="82" y="18" width="16" height="67" rx="2" fill="#1e3a8a"/>
+                <rect x="106" y="26" width="16" height="59" rx="2" fill="#1d4ed8"/>
+                <circle cx="172" cy="48" r="24" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+                <circle cx="172" cy="48" r="24" fill="none" stroke="#1e3a8a" stroke-width="10" stroke-dasharray="95 150"/>
+                <circle cx="172" cy="48" r="24" fill="none" stroke="#3b82f6" stroke-width="10" stroke-dasharray="40 150" stroke-dashoffset="-95"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Interactive Sales Dashboard</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Uncovering sales trends, high-value products, and strategic growth opportunities using BigQuery &amp; Looker Studio.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">BigQuery • BI</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-category="ds" onclick="openModal('credit-risk')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                <span>ROC-AUC Validation</span>
+                <span class="text-blue-700 font-semibold">0.7601</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <defs>
+                  <linearGradient id="corpGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M10 80 L45 55 L85 62 L130 25 L170 38 L210 12 L210 85 L10 85 Z" fill="url(#corpGrad)"/>
+                <polyline points="10,80 45,55 85,62 130,25 170,38 210,12" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+                <circle cx="45" cy="55" r="3.5" fill="#0f172a"/>
+                <circle cx="130" cy="25" r="3.5" fill="#0f172a"/>
+                <circle cx="210" cy="12" r="3.5" fill="#0f172a"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Credit Risk Scoring Model</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Predictive XGBoost model to assess loan default probability with comprehensive EDA and model interpretability.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">Python • XGBoost</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-category="de" onclick="openModal('banking-etl')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                <span>ETL Pipeline</span>
+                <span class="text-slate-700 font-semibold">Snowflake Schema</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <rect x="12" y="55" width="14" height="30" rx="2" fill="#cbd5e1"/>
+                <rect x="36" y="38" width="14" height="47" rx="2" fill="#94a3b8"/>
+                <rect x="60" y="25" width="14" height="60" rx="2" fill="#3b82f6"/>
+                <rect x="84" y="45" width="14" height="40" rx="2" fill="#64748b"/>
+                <rect x="108" y="18" width="14" height="67" rx="2" fill="#1e3a8a"/>
+                <rect x="132" y="32" width="14" height="53" rx="2" fill="#2563eb"/>
+                <rect x="156" y="22" width="14" height="63" rx="2" fill="#0f172a"/>
+                <rect x="180" y="40" width="14" height="45" rx="2" fill="#60a5fa"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Banking Data Warehouse &amp; ETL</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              End-to-end ETL pipeline transforming raw CSV, Excel, and SQL sources into a Snowflake Schema Data Warehouse.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">SQL Server • ETL</span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-category="ai" onclick="openModal('ag-news')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                <span>RNN-LSTM Training</span>
+                <span class="text-blue-700 font-semibold">NLP</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <path d="M10 65 Q 50 15, 110 48 T 210 25" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+                <path d="M10 40 Q 60 80, 120 35 T 210 60" fill="none" stroke="#60a5fa" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">AG News Topic Classification</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Deep Learning model using RNN-LSTM architecture to perform multi-class text classification on sequential news data.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">TensorFlow • LSTM</span>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-category="ai" onclick="openModal('flower-cv')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
+                <span>MobileNetV2 Accuracy</span>
+                <span class="text-emerald-600 font-semibold">93% Acc</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <rect x="20" y="50" width="22" height="35" rx="3" fill="#cbd5e1"/>
+                <rect x="55" y="35" width="22" height="50" rx="3" fill="#93c5fd"/>
+                <rect x="90" y="25" width="22" height="60" rx="3" fill="#3b82f6"/>
+                <rect x="125" y="15" width="22" height="70" rx="3" fill="#1d4ed8"/>
+                <rect x="160" y="10" width="22" height="75" rx="3" fill="#0f172a"/>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Flower Image Classification</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              High-accuracy image classifier using MobileNetV2 Transfer Learning, optimized with TF-Lite for mobile deployment.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">CV • TF-Lite</span>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-category="ai" onclick="openModal('ai-analytics')" class="project-card corp-card rounded-xl p-4 flex flex-col border-dashed border-blue-300 bg-blue-50/30 cursor-pointer">
+            <div class="h-40 rounded-lg bg-white border border-blue-200 p-3 flex flex-col justify-between">
+              <div class="flex justify-between items-center text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">LLM API Integration</span>
+                <span class="text-slate-400 font-medium">In Progress</span>
+              </div>
+              <div class="text-center my-auto">
+                <p class="text-xs font-mono font-semibold text-slate-800">Data + Dashboard + LLM</p>
+                <p class="text-[11px] text-slate-500 mt-1">Automated Analytics &amp; Insights</p>
+              </div>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">AI-Powered Analytics App</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Upcoming end-to-end project combining operational data dashboards with LLM API automation for instant insights.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-semibold transition">
+                Preview Concept
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">Streamlit • LLM</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Corporate Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 Maulana Zulfikar Aziz. All rights reserved.</p>
+      <div class="flex gap-5 font-medium">
+        <a href="https://www.linkedin.com/in/maulanaaz" target="_blank" class="hover:text-blue-700 transition">LinkedIn</a>
+        <a href="https://github.com/Maulanaaz" target="_blank" class="hover:text-blue-700 transition">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Summary Modal (Pop-up) -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-start gap-4 bg-slate-50/70">
+        <div>
+          <span id="modal-role" class="inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-blue-800 bg-blue-100 rounded-md mb-2"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900"></h3>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4 text-sm text-slate-600 max-h-[70vh] overflow-y-auto">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Business Problem</h4>
+          <p id="modal-problem" class="leading-relaxed text-slate-700"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Solution &amp; Approach</h4>
+          <p id="modal-solution" class="leading-relaxed text-slate-700"></p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-1">Key Outcomes</h4>
+          <p id="modal-impact" class="leading-relaxed text-slate-800 font-medium"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tech Stack</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/70 flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+          Close
+        </button>
+        <a id="modal-repo-link" href="#" target="_blank"
+           class="px-5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition shadow-sm">
+          Open GitHub Repository &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: Filter + Modal Data -->
+  <script>
+    // Edit detail proyek & link GitHub masing-masing langsung di sini
+    const projectsData = {
+      'sales-dashboard': {
+        role: 'Business Intelligence Analyst',
+        title: 'Interactive Sales Performance Dashboard',
+        problem: 'Sales records were spread across raw relational tables, making it difficult for stakeholders to quickly track regional performance, product margins, and seasonal revenue trends.',
+        solution: 'Built a centralized analytical dataset using SQL in Google BigQuery, then designed an executive-ready interactive dashboard in Looker Studio with dynamic filters.',
+        impact: 'Enabled rapid identification of top-performing product categories and regional revenue bottlenecks for strategic growth planning.',
+        tags: ['Google BigQuery', 'SQL', 'Looker Studio', 'Data Visualization'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      },
+      'credit-risk': {
+        role: 'Data Scientist',
+        title: 'Credit Risk Scoring Model',
+        problem: 'Financial institutions face high default losses when loan approvals rely on manual assessment without quantifying borrower risk probability.',
+        solution: 'Performed end-to-end EDA, handled class imbalance, engineered domain-specific financial features, and trained an interpretable XGBoost classification model.',
+        impact: 'Achieved 0.7601 validation ROC-AUC score, providing a data-driven threshold framework to balance loan approval rates against default risk.',
+        tags: ['Python', 'XGBoost', 'Scikit-learn', 'Pandas', 'EDA'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      },
+      'banking-etl': {
+        role: 'Data Engineer',
+        title: 'Banking Data Warehouse & ETL Pipeline',
+        problem: 'Heterogeneous banking files (CSV, Excel, and operational SQL tables) required repetitive manual consolidation before any BI reporting could be generated.',
+        solution: 'Architected a Snowflake Schema Data Warehouse in SQL Server and built an automated Python ETL pipeline (Pandas & pyodbc) integrated with SQL Stored Procedures.',
+        impact: 'Eliminated manual data stitching and created a clean, single source of truth ready for automated downstream analytics.',
+        tags: ['Python', 'SQL Server', 'Snowflake Schema', 'Stored Procedures', 'pyodbc'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      },
+      'ag-news': {
+        role: 'Data Scientist • NLP',
+        title: 'AG News Topic Classification',
+        problem: 'Unstructured high-volume news streams require automated categorization to support real-time content routing and media monitoring.',
+        solution: 'Preprocessed text sequences with NLTK and trained a multi-class Recurrent Neural Network (RNN-LSTM) architecture in TensorFlow to capture sequential context.',
+        impact: 'Delivered accurate automated classification across four distinct news categories with clean evaluation metrics.',
+        tags: ['Python', 'TensorFlow', 'RNN-LSTM', 'NLTK', 'NLP'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      },
+      'flower-cv': {
+        role: 'Machine Learning Engineer',
+        title: 'Flower Image Classification (TF-Lite)',
+        problem: 'Standard deep computer vision models are often too heavy to run efficiently on resource-constrained mobile or edge devices.',
+        solution: 'Applied Transfer Learning using MobileNetV2 with image augmentation, then converted and optimized the trained model into TensorFlow Lite format.',
+        impact: 'Achieved 93% classification accuracy while keeping the model lightweight and deployment-ready for mobile environments.',
+        tags: ['Python', 'MobileNetV2', 'Transfer Learning', 'TF-Lite', 'Computer Vision'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      },
+      'ai-analytics': {
+        role: 'Applied AI & Analytics (In Progress)',
+        title: 'AI-Powered Analytics & Dashboard App',
+        problem: 'Business users often struggle to extract written executive takeaways or run ad-hoc queries directly from operational dashboards.',
+        solution: 'Combining Python data processing, interactive Streamlit dashboarding, and LLM API integration for automated insight generation and natural-language querying.',
+        impact: 'Currently in active development — designed to bridge traditional Business Intelligence with modern Applied AI automation.',
+        tags: ['Python', 'Streamlit', 'LLM API', 'SQL', 'AI Automation'],
+        repoUrl: 'https://github.com/Maulanaaz'
+      }
+    };
+
+    function openModal(projectId) {
+      const data = projectsData[projectId];
+      if (!data) return;
+
+      document.getElementById('modal-role').textContent = data.role;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-problem').textContent = data.problem;
+      document.getElementById('modal-solution').textContent = data.solution;
+      document.getElementById('modal-impact').textContent = data.impact;
+      document.getElementById('modal-repo-link').href = data.repoUrl;
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = data.tags
+        .map(tag => `<span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">${tag}</span>`)
+        .join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'project-modal') {
+        closeModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function filterProjects(category, clickedBtn) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.sidebar-btn');
+      let visibleCount = 0;
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('project-count').textContent = `Showing ${visibleCount} Project${visibleCount > 1 ? 's' : ''}`;
+    }
+  </script>
+</body>
+</html>
