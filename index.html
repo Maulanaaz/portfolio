@@ -324,25 +324,17 @@
 
           <!-- Card 1 -->
           <article data-category="bi" onclick="openModal('sales-dashboard')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
-            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
-                <span>Sales Overview</span>
-                <span class="text-emerald-600 font-semibold">Looker Studio</span>
-              </div>
-              <svg viewBox="0 0 220 90" class="w-full h-24">
-                <rect x="10" y="45" width="16" height="40" rx="2" fill="#93c5fd"/>
-                <rect x="34" y="30" width="16" height="55" rx="2" fill="#3b82f6"/>
-                <rect x="58" y="38" width="16" height="47" rx="2" fill="#60a5fa"/>
-                <rect x="82" y="18" width="16" height="67" rx="2" fill="#1e3a8a"/>
-                <rect x="106" y="26" width="16" height="59" rx="2" fill="#1d4ed8"/>
-                <circle cx="172" cy="48" r="24" fill="none" stroke="#e2e8f0" stroke-width="10"/>
-                <circle cx="172" cy="48" r="24" fill="none" stroke="#1e3a8a" stroke-width="10" stroke-dasharray="95 150"/>
-                <circle cx="172" cy="48" r="24" fill="none" stroke="#3b82f6" stroke-width="10" stroke-dasharray="40 150" stroke-dashoffset="-95"/>
-              </svg>
+            <!-- Thumbnail Screenshot Dashboard -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/sales-dashboard.png"
+                alt="Interactive Sales Performance Dashboard"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
             </div>
             <h3 class="text-base font-bold text-slate-900 mt-4">Interactive Sales Dashboard</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
-              Uncovering sales trends, high-value products, and strategic growth opportunities using BigQuery &amp; Looker Studio.
+              End-to-end BI dashboard analyzing 2020–2021 retail sales for PT Sejahtera Bersama, resolving a critical $18M revenue inflation anomaly and uncovering high-margin growth strategies.
             </p>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
               <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
@@ -526,6 +518,15 @@
       <!-- Modal Body -->
       <div class="p-6 space-y-4 text-sm text-slate-600 max-h-[70vh] overflow-y-auto">
         <div>
+          <!-- Preview Gambar Utuh di Dalam Pop-up -->
+          <div id="modal-image-container" class="hidden mb-5 rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img
+              id="modal-image"
+              src=""
+              alt="Project Preview"
+              class="w-full max-h-80 object-contain mx-auto"
+            />
+          </div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Business Problem</h4>
           <p id="modal-problem" class="leading-relaxed text-slate-700"></p>
         </div>
@@ -563,11 +564,12 @@
       'sales-dashboard': {
         role: 'Business Intelligence Analyst',
         title: 'Interactive Sales Performance Dashboard',
-        problem: 'Sales records were spread across raw relational tables, making it difficult for stakeholders to quickly track regional performance, product margins, and seasonal revenue trends.',
-        solution: 'Built a centralized analytical dataset using SQL in Google BigQuery, then designed an executive-ready interactive dashboard in Looker Studio with dynamic filters.',
-        impact: 'Enabled rapid identification of top-performing product categories and regional revenue bottlenecks for strategic growth planning.',
-        tags: ['Google BigQuery', 'SQL', 'Looker Studio', 'Data Visualization'],
-        repoUrl: 'https://github.com/Maulanaaz'
+        image: 'images/sales-dashboard.png',
+        problem: 'PT Sejahtera Bersama needed to transform raw 2020–2021 transactional data into actionable insights to reverse a declining monthly revenue trend. During initial exploration, a critical data quality anomaly inflated calculated Total Revenue to an unrealistic $18 Million due to regional separator mismatches (comma vs. dot) between Excel source files and Google BigQuery.',
+        solution: 'Standardized price formatting and updated ingestion schemas to fix decimal-to-thousand parsing errors, built a consolidated Master Table via SQL JOINs in Google BigQuery, and designed an interactive Looker Studio dashboard with dynamic filters (City, Category, Date).',
+        impact: 'Restored data integrity by validating actual Total Revenue at $1.75 Million, identified Washington ($55k) as the top-performing city, and uncovered the volume-vs-value gap (eBooks vs. Robots) to drive cross-selling bundles and high-margin marketing allocation.',
+        tags: ['Google BigQuery', 'SQL', 'Looker Studio', 'Data Modeling'],
+        repoUrl: 'https://github.com/Maulanaaz/sejahtera-bersama-sales-dashboard-analysis/tree/main'
       },
       'credit-risk': {
         role: 'Data Scientist',
@@ -622,6 +624,16 @@
 
       document.getElementById('modal-role').textContent = data.role;
       document.getElementById('modal-title').textContent = data.title;
+      // Tampilkan gambar di pop-up jika proyek punya screenshot
+      const imgContainer = document.getElementById('modal-image-container');
+      const imgEl = document.getElementById('modal-image');
+      if (data.image) {
+        imgEl.src = data.image;
+        imgEl.alt = data.title;
+        imgContainer.classList.remove('hidden');
+      } else {
+        imgContainer.classList.add('hidden');
+      }
       document.getElementById('modal-problem').textContent = data.problem;
       document.getElementById('modal-solution').textContent = data.solution;
       document.getElementById('modal-impact').textContent = data.impact;
