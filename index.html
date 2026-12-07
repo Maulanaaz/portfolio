@@ -354,6 +354,28 @@
         <!-- 3-Column Project Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 
+          <!-- Card: Enterprise Operations Dashboard Suite -->
+          <article data-category="bi" onclick="openModal('enterprise-ops')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/enterprise-ops.png"
+                alt="Enterprise Operations Dashboard Suite"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Enterprise Operations Dashboard Suite</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Centralized, app-like Power BI ecosystem consolidating unstructured Service, Parts, and Administration workflows into automated monitoring modules for branch leadership.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">Power BI • Excel</span>
+            </div>
+          </article>
+
           <!-- Card 1 -->
           <article data-category="bi" onclick="openModal('sales-dashboard')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot Dashboard -->
@@ -566,6 +588,16 @@
   <script>
     // Edit detail proyek & link GitHub masing-masing langsung di sini
     const projectsData = {
+      'enterprise-ops': {
+        role: 'Data Analyst & BI Developer',
+        title: 'Enterprise Operations Dashboard Suite',
+        image: 'images/enterprise-ops.png',
+        problem: 'Service, Parts, and Administration departments relied on scattered, highly unstructured administrative workflows and manual reporting, slowing down operational tracking and branch-level decision-making.',
+        solution: 'Conducted cross-functional requirement gathering to consolidate unstructured data into a centralized Power BI and Excel ecosystem. Designed an intuitive, app-like interface housing specialized monitoring modules—including Customer Voice, Register Invoice, Parts ETA, and Delivery Note (DN). (Note: Preview uses dummy data for confidentiality).',
+        impact: 'Eliminated inefficient manual reporting by transforming fragmented departmental workflows into centralized, data-driven monitoring solutions—significantly improving branch-level operational efficiency, reporting accuracy, and leadership decision speed.',
+        tags: ['Power BI', 'DAX', 'Power Query', 'Microsoft Excel', 'Operational Analytics'],
+        repoUrl: ''
+      },
       'sales-dashboard': {
         role: 'Business Intelligence Analyst',
         title: 'Interactive Sales Performance Dashboard',
@@ -646,7 +678,13 @@
       document.getElementById('modal-problem').textContent = data.problem;
       document.getElementById('modal-solution').textContent = data.solution;
       document.getElementById('modal-impact').textContent = data.impact;
-      document.getElementById('modal-repo-link').href = data.repoUrl;
+      const repoLink = document.getElementById('modal-repo-link');
+      if (data.repoUrl) {
+        repoLink.href = data.repoUrl;
+        repoLink.classList.remove('hidden');
+      } else {
+        repoLink.classList.add('hidden');
+      }
 
       const tagsContainer = document.getElementById('modal-tags');
       tagsContainer.innerHTML = data.tags
