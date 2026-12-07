@@ -390,25 +390,23 @@
 
           <!-- Card 4 -->
           <article data-category="ai" onclick="openModal('ag-news')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
-            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
-                <span>RNN-LSTM Training</span>
-                <span class="text-blue-700 font-semibold">NLP</span>
-              </div>
-              <svg viewBox="0 0 220 90" class="w-full h-24">
-                <path d="M10 65 Q 50 15, 110 48 T 210 25" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
-                <path d="M10 40 Q 60 80, 120 35 T 210 60" fill="none" stroke="#60a5fa" stroke-width="2"/>
-              </svg>
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/ag-news.png"
+                alt="AG News Classification using LSTM"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
             </div>
-            <h3 class="text-base font-bold text-slate-900 mt-4">AG News Topic Classification</h3>
+            <h3 class="text-base font-bold text-slate-900 mt-4">AG News Classification (LSTM)</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
-              Deep Learning model using RNN-LSTM architecture to perform multi-class text classification on sequential news data.
+              Deep Learning NLP model using a Sequential LSTM architecture in TensorFlow/Keras to classify news articles into 4 topics (World, Sports, Business, Sci/Tech) with 87.1% test accuracy.
             </p>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
                 View Summary
               </button>
-              <span class="text-[11px] text-slate-500 font-mono">TensorFlow • LSTM</span>
+              <span class="text-[11px] text-slate-500 font-mono">TensorFlow • NLP</span>
             </div>
           </article>
 
@@ -572,13 +570,14 @@
         repoUrl: 'https://github.com/Maulanaaz/end-to-end-etl-pipeline-idxpartners/tree/main'
       },
       'ag-news': {
-        role: 'Data Scientist • NLP',
-        title: 'AG News Topic Classification',
-        problem: 'Unstructured high-volume news streams require automated categorization to support real-time content routing and media monitoring.',
-        solution: 'Preprocessed text sequences with NLTK and trained a multi-class Recurrent Neural Network (RNN-LSTM) architecture in TensorFlow to capture sequential context.',
-        impact: 'Delivered accurate automated classification across four distinct news categories with clean evaluation metrics.',
-        tags: ['Python', 'TensorFlow', 'RNN-LSTM', 'NLTK', 'NLP'],
-        repoUrl: 'https://github.com/Maulanaaz'
+        role: 'Machine Learning Engineer (NLP)',
+        title: 'AG News Multi-Class Classification using LSTM',
+        image: 'images/ag-news.png', // hapus baris ini jika belum ada gambarnya
+        problem: 'Categorizing large volumes of unstructured news articles into distinct topics (World, Sports, Business, Sci/Tech) is challenging for traditional models that fail to capture sequential word dependencies and semantic context.',
+        solution: 'Built a text preprocessing pipeline (Regex cleaning, lowercasing, stopword removal, tokenization, and sequence padding) and trained a Sequential LSTM network in TensorFlow/Keras comprising Embedding, LSTM, Dropout, and Softmax output layers.',
+        impact: 'Achieved 87.1% accuracy and 0.38 loss on unseen test data across 4 balanced news classes, effectively capturing contextual meaning while preventing overfitting through dropout regularization.',
+        tags: ['Python', 'TensorFlow', 'Keras', 'LSTM', 'NLP', 'Deep Learning'],
+        repoUrl: 'https://github.com/Maulanaaz/ag-news-classification-lstm'
       },
       'flower-cv': {
         role: 'Machine Learning Engineer',
