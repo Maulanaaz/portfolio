@@ -376,6 +376,28 @@
             </div>
           </article>
 
+          <!-- Card: Clinical Risk Stratification & Profiling -->
+          <article data-category="ds" onclick="openModal('clinical-risk')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/clinical-risk.png"
+                alt="Clinical Risk Stratification & Profiling"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Clinical Risk Stratification &amp; Profiling</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Unsupervised ML pipeline combining Multiple Correspondence Analysis (MCA) and Agglomerative Clustering to segment patients into actionable health risk profiles from historical claims data.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">Python • Clustering</span>
+            </div>
+          </article>
+
           <!-- Card 1 -->
           <article data-category="bi" onclick="openModal('sales-dashboard')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot Dashboard -->
@@ -596,6 +618,16 @@
         solution: 'Conducted cross-functional requirement gathering to consolidate unstructured data into a centralized Power BI and Excel ecosystem. Designed an intuitive, app-like interface housing specialized monitoring modules—including Customer Voice, Register Invoice, Parts ETA, and Delivery Note (DN). (Note: Preview uses dummy data for confidentiality).',
         impact: 'Eliminated inefficient manual reporting by transforming fragmented departmental workflows into centralized, data-driven monitoring solutions—significantly improving branch-level operational efficiency, reporting accuracy, and leadership decision speed.',
         tags: ['Power BI', 'DAX', 'Power Query', 'Microsoft Excel', 'Operational Analytics'],
+        repoUrl: ''
+      },
+      'clinical-risk': {
+        role: 'Data Scientist (Healthcare Analytics)',
+        title: 'Clinical Risk Stratification & Profiling',
+        image: 'images/clinical-risk.png',
+        problem: 'Large-scale health claims contain high-dimensional, complex categorical medical variables without predefined risk labels, making it difficult to proactively identify high-risk patient cohorts and hidden clinical patterns.',
+        solution: 'Engineered an unsupervised machine learning pipeline in Python using Multiple Correspondence Analysis (MCA) for categorical dimensionality reduction, followed by Agglomerative Clustering to segment patients into distinct, actionable risk profiles. (Note: All data and visualizations are strictly anonymized for confidentiality).',
+        impact: 'Validated cluster separation against real-world heart disease cases, successfully isolating a high-risk patient segment characterized by a 50% secondary diagnosis of hypertension to support clinical risk profiling.',
+        tags: ['Python', 'NumPy', 'Scikit-learn', 'MCA', 'Agglomerative Clustering', 'Unsupervised Learning'],
         repoUrl: ''
       },
       'sales-dashboard': {
