@@ -412,28 +412,23 @@
 
           <!-- Card 5 -->
           <article data-category="ai" onclick="openModal('flower-cv')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
-            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
-                <span>MobileNetV2 Accuracy</span>
-                <span class="text-emerald-600 font-semibold">93% Acc</span>
-              </div>
-              <svg viewBox="0 0 220 90" class="w-full h-24">
-                <rect x="20" y="50" width="22" height="35" rx="3" fill="#cbd5e1"/>
-                <rect x="55" y="35" width="22" height="50" rx="3" fill="#93c5fd"/>
-                <rect x="90" y="25" width="22" height="60" rx="3" fill="#3b82f6"/>
-                <rect x="125" y="15" width="22" height="70" rx="3" fill="#1d4ed8"/>
-                <rect x="160" y="10" width="22" height="75" rx="3" fill="#0f172a"/>
-              </svg>
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/flower-classification.png"
+                alt="Flower Classification using MobileNetV2"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
             </div>
-            <h3 class="text-base font-bold text-slate-900 mt-4">Flower Image Classification</h3>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Flower Classification (MobileNetV2)</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
-              High-accuracy image classifier using MobileNetV2 Transfer Learning, optimized with TF-Lite for mobile deployment.
+              Transfer Learning computer vision model classifying 14 flower species with 93.88% validation accuracy, optimized and converted to TensorFlow Lite (.tflite) for mobile deployment.
             </p>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
                 View Summary
               </button>
-              <span class="text-[11px] text-slate-500 font-mono">CV • TF-Lite</span>
+              <span class="text-[11px] text-slate-500 font-mono">TF-Lite • Vision</span>
             </div>
           </article>
 
@@ -580,13 +575,14 @@
         repoUrl: 'https://github.com/Maulanaaz/ag-news-classification-lstm'
       },
       'flower-cv': {
-        role: 'Machine Learning Engineer',
-        title: 'Flower Image Classification (TF-Lite)',
-        problem: 'Standard deep computer vision models are often too heavy to run efficiently on resource-constrained mobile or edge devices.',
-        solution: 'Applied Transfer Learning using MobileNetV2 with image augmentation, then converted and optimized the trained model into TensorFlow Lite format.',
-        impact: 'Achieved 93% classification accuracy while keeping the model lightweight and deployment-ready for mobile environments.',
-        tags: ['Python', 'MobileNetV2', 'Transfer Learning', 'TF-Lite', 'Computer Vision'],
-        repoUrl: 'https://github.com/Maulanaaz'
+        role: 'Machine Learning Engineer (Computer Vision)',
+        title: 'Flower Image Classification using MobileNetV2',
+        image: 'images/flower-classification.png', // hapus baris ini jika belum ada gambarnya
+        problem: 'Building an accurate multi-class image classifier from scratch requires massive datasets and heavy computing power, making it impractical for lightweight edge or mobile deployment.',
+        solution: 'Applied Transfer Learning using a frozen ImageNet-pretrained MobileNetV2 base with a custom classification head (GlobalAveragePooling2D, Dense 128 ReLU, Dropout 0.5, and 14-class Softmax). Implemented ImageDataGenerator augmentation (rotation, zoom, flip, shear), EarlyStopping/ModelCheckpoint callbacks, and converted the final weights into TensorFlow Lite (.tflite).',
+        impact: 'Achieved 93.88% validation accuracy (0.22 loss) across 14 flower species—surpassing the 90.02% training accuracy due to effective regularization—and produced a compact, mobile-ready .tflite model.',
+        tags: ['Python', 'TensorFlow', 'Keras', 'MobileNetV2', 'Transfer Learning', 'TF-Lite'],
+        repoUrl: 'https://github.com/Maulanaaz/flower-classification-using-transfer-learning'
       },
       'ai-analytics': {
         role: 'Applied AI & Analytics (In Progress)',
