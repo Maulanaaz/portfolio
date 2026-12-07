@@ -376,6 +376,28 @@
             </div>
           </article>
 
+          <!-- Card: Medicine Standardization & Search Engine -->
+          <article data-category="ds" onclick="openModal('medicine-search')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/medicine-search.png"
+                alt="Medicine Standardization & Search Engine"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mt-4">Medicine Standardization &amp; Search Engine</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
+              Automated Python data cleaning pipeline (Regex, FuzzyWuzzy) and TF-IDF/KNN search engine deployed via Streamlit to standardize unstructured health claims and recommend generic drug substitutes.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
+                View Summary
+              </button>
+              <span class="text-[11px] text-slate-500 font-mono">Streamlit • NLP</span>
+            </div>
+          </article>
+
           <!-- Card: Clinical Risk Stratification & Profiling -->
           <article data-category="ds" onclick="openModal('clinical-risk')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot -->
@@ -399,7 +421,7 @@
           </article>
 
           <!-- Card 1 -->
-          <article data-category="bi" onclick="openModal('sales-dashboard')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+          <article data-category="bi" onclick="openModal('sales-dashboard')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot Dashboard -->
             <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
               <img
@@ -421,7 +443,7 @@
           </article>
 
           <!-- Card 2 -->
-          <article data-category="ds" onclick="openModal('credit-risk')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+          <article data-category="ds" onclick="openModal('credit-risk')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot -->
             <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
               <img
@@ -443,7 +465,7 @@
           </article>
 
           <!-- Card 3 -->
-          <article data-category="de" onclick="openModal('banking-etl')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+          <article data-category="de" onclick="openModal('banking-etl')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot -->
             <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
               <img
@@ -465,7 +487,7 @@
           </article>
 
           <!-- Card 4 -->
-          <article data-category="ai" onclick="openModal('ag-news')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+          <article data-category="ai" onclick="openModal('ag-news')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot -->
             <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
               <img
@@ -487,7 +509,7 @@
           </article>
 
           <!-- Card 5 -->
-          <article data-category="ai" onclick="openModal('flower-cv')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
+          <article data-category="ai" onclick="openModal('flower-cv')" class="group project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
             <!-- Thumbnail Screenshot -->
             <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
               <img
@@ -509,7 +531,7 @@
           </article>
 
           <!-- Card 6 -->
-          <article data-category="ai" onclick="openModal('ai-analytics')" class="project-card corp-card rounded-xl p-4 flex flex-col border-dashed border-blue-300 bg-blue-50/30 cursor-pointer">
+          <article data-category="ai" onclick="openModal('ai-analytics')" class="group project-card corp-card rounded-xl p-4 flex flex-col border-dashed border-blue-300 bg-blue-50/30 cursor-pointer">
             <div class="h-40 rounded-lg bg-white border border-blue-200 p-3 flex flex-col justify-between">
               <div class="flex justify-between items-center text-[10px]">
                 <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">LLM API Integration</span>
@@ -618,6 +640,16 @@
         solution: 'Conducted cross-functional requirement gathering to consolidate unstructured data into a centralized Power BI and Excel ecosystem. Designed an intuitive, app-like interface housing specialized monitoring modules—including Customer Voice, Register Invoice, Parts ETA, and Delivery Note (DN). (Note: Preview uses dummy data for confidentiality).',
         impact: 'Eliminated inefficient manual reporting by transforming fragmented departmental workflows into centralized, data-driven monitoring solutions—significantly improving branch-level operational efficiency, reporting accuracy, and leadership decision speed.',
         tags: ['Power BI', 'DAX', 'Power Query', 'Microsoft Excel', 'Operational Analytics'],
+        repoUrl: ''
+      },
+      'medicine-search': {
+        role: 'Data Scientist & Pipeline Developer',
+        title: 'Medicine Standardization & Internal Search Engine',
+        image: 'images/medicine-search.png',
+        problem: 'Multi-hospital health claims contained highly unstructured, inconsistent drug naming and complex medical billing anomalies, making it difficult and time-consuming for operations teams to verify active ingredients and find equivalent generic substitutes.',
+        solution: 'Built an automated Python data cleaning pipeline using Regex and FuzzyWuzzy to resolve billing anomalies and extract precise active ingredients. Implemented TF-IDF Vectorization and K-Nearest Neighbors (KNN) to accurately match relevant generic alternatives, then wrapped the engine into an interactive Streamlit web interface.',
+        impact: 'Standardized messy, large-scale unstructured drug records into a clean reference database and delivered a user-friendly internal search tool that enables operations teams to rapidly search, filter, and substitute medicines—significantly improving claims processing efficiency.',
+        tags: ['Python', 'Regex', 'FuzzyWuzzy', 'TF-IDF', 'KNN', 'Streamlit', 'Hugging Face'],
         repoUrl: ''
       },
       'clinical-risk': {
