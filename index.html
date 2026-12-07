@@ -346,31 +346,20 @@
 
           <!-- Card 2 -->
           <article data-category="ds" onclick="openModal('credit-risk')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
-            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
-                <span>ROC-AUC Validation</span>
-                <span class="text-blue-700 font-semibold">0.7601</span>
-              </div>
-              <svg viewBox="0 0 220 90" class="w-full h-24">
-                <defs>
-                  <linearGradient id="corpGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25"/>
-                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M10 80 L45 55 L85 62 L130 25 L170 38 L210 12 L210 85 L10 85 Z" fill="url(#corpGrad)"/>
-                <polyline points="10,80 45,55 85,62 130,25 170,38 210,12" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-                <circle cx="45" cy="55" r="3.5" fill="#0f172a"/>
-                <circle cx="130" cy="25" r="3.5" fill="#0f172a"/>
-                <circle cx="210" cy="12" r="3.5" fill="#0f172a"/>
-              </svg>
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/credit-risk.png"
+                alt="Credit Risk Scoring Model"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
             </div>
             <h3 class="text-base font-bold text-slate-900 mt-4">Credit Risk Scoring Model</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
-              Predictive XGBoost model to assess loan default probability with comprehensive EDA and model interpretability.
+              End-to-end XGBoost credit scoring model integrating 7 financial tables and 100+ engineered features to predict loan default risk (0.7601 AUC-ROC) and optimize lending strategies.
             </p>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
                 View Summary
               </button>
               <span class="text-[11px] text-slate-500 font-mono">Python • XGBoost</span>
@@ -564,12 +553,13 @@
       },
       'credit-risk': {
         role: 'Data Scientist',
-        title: 'Credit Risk Scoring Model',
-        problem: 'Financial institutions face high default losses when loan approvals rely on manual assessment without quantifying borrower risk probability.',
-        solution: 'Performed end-to-end EDA, handled class imbalance, engineered domain-specific financial features, and trained an interpretable XGBoost classification model.',
-        impact: 'Achieved 0.7601 validation ROC-AUC score, providing a data-driven threshold framework to balance loan approval rates against default risk.',
-        tags: ['Python', 'XGBoost', 'Scikit-learn', 'Pandas', 'EDA'],
-        repoUrl: 'https://github.com/Maulanaaz'
+        title: 'Credit Risk Scoring Model (Home Credit)',
+        image: 'images/credit-risk.png', // hapus baris ini jika belum ada gambarnya
+        problem: 'Non-Performing Loans (NPL) and borrower defaults directly threaten lender profitability and liquidity. The challenge was to accurately predict default probability from complex, imbalanced customer data to minimize financial losses while maximizing approvals for credible applicants.',
+        solution: 'Consolidated 7 heterogeneous relational tables (credit bureau, POS/cash, credit card, and installment histories) and engineered 100+ domain-specific features (e.g., debt-to-income ratio, credit utilization). Applied outlier handling, imputation, encoding, and collinearity removal before benchmarking Logistic Regression, Random Forest, LightGBM, and XGBoost.',
+        impact: 'Selected XGBoost as the final model achieving a 0.7601 AUC-ROC score. Leveraged Feature Importance to propose targeted lending strategies: automated hard filters for internal late payments, geography-based risk pricing, stricter fixed-income verification, and real-time integration of external credit bureau scores (EXT_SOURCE).',
+        tags: ['Python', 'XGBoost', 'LightGBM', 'Scikit-learn', 'Feature Engineering', 'Credit Risk'],
+        repoUrl: 'https://github.com/Maulanaaz/score-card-model-home-credit-indonesia'
       },
       'banking-etl': {
         role: 'Data Engineer',
