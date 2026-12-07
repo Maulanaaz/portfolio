@@ -379,32 +379,23 @@
 
           <!-- Card 3 -->
           <article data-category="de" onclick="openModal('banking-etl')" class="project-card corp-card rounded-xl p-4 flex flex-col cursor-pointer">
-            <div class="h-40 rounded-lg bg-slate-50 border border-slate-200 p-3 flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between items-center text-[11px] font-medium text-slate-500">
-                <span>ETL Pipeline</span>
-                <span class="text-slate-700 font-semibold">Snowflake Schema</span>
-              </div>
-              <svg viewBox="0 0 220 90" class="w-full h-24">
-                <rect x="12" y="55" width="14" height="30" rx="2" fill="#cbd5e1"/>
-                <rect x="36" y="38" width="14" height="47" rx="2" fill="#94a3b8"/>
-                <rect x="60" y="25" width="14" height="60" rx="2" fill="#3b82f6"/>
-                <rect x="84" y="45" width="14" height="40" rx="2" fill="#64748b"/>
-                <rect x="108" y="18" width="14" height="67" rx="2" fill="#1e3a8a"/>
-                <rect x="132" y="32" width="14" height="53" rx="2" fill="#2563eb"/>
-                <rect x="156" y="22" width="14" height="63" rx="2" fill="#0f172a"/>
-                <rect x="180" y="40" width="14" height="45" rx="2" fill="#60a5fa"/>
-              </svg>
+            <!-- Thumbnail Screenshot -->
+            <div class="h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+              <img
+                src="images/banking-dwh.png"
+                alt="Banking Data Warehouse & ETL"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
             </div>
             <h3 class="text-base font-bold text-slate-900 mt-4">Banking Data Warehouse &amp; ETL</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed flex-1">
-              End-to-end ETL pipeline transforming raw CSV, Excel, and SQL sources into a Snowflake Schema Data Warehouse.
+              Centralized banking Data Warehouse using a Snowflake Schema, automated Python ETL pipeline (Pandas &amp; Pyodbc), and SQL Stored Procedures to eliminate fragmented data and manual reporting.
             </p>
-
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" class="px-3.5 py-1.5 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">
+              <button type="button" class="px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
                 View Summary
               </button>
-              <span class="text-[11px] text-slate-500 font-mono">SQL Server • ETL</span>
+              <span class="text-[11px] text-slate-500 font-mono">Python • SQL Server</span>
             </div>
           </article>
 
@@ -582,12 +573,13 @@
       },
       'banking-etl': {
         role: 'Data Engineer',
-        title: 'Banking Data Warehouse & ETL Pipeline',
-        problem: 'Heterogeneous banking files (CSV, Excel, and operational SQL tables) required repetitive manual consolidation before any BI reporting could be generated.',
-        solution: 'Architected a Snowflake Schema Data Warehouse in SQL Server and built an automated Python ETL pipeline (Pandas & pyodbc) integrated with SQL Stored Procedures.',
-        impact: 'Eliminated manual data stitching and created a clean, single source of truth ready for automated downstream analytics.',
-        tags: ['Python', 'SQL Server', 'Snowflake Schema', 'Stored Procedures', 'pyodbc'],
-        repoUrl: 'https://github.com/Maulanaaz'
+        title: 'End-to-End Banking Data Warehouse & ETL',
+        image: 'images/banking-dwh.png', // hapus baris ini jika belum ada gambarnya
+        problem: 'Banking operations faced severe data fragmentation across heterogeneous sources (SQL Server, CSV, and Excel) alongside slow, manual financial reporting processes that hindered timely decision-making.',
+        solution: 'Architected a centralized Data Warehouse using a normalized Snowflake Schema (fact_transactions with dim_customer, dim_account, dim_branch, and dim_product). Built a modular Python ETL pipeline (Pandas & Pyodbc) with a Staging Area for automated deduplication, missing-value handling, and date standardization, plus automated SQL Stored Procedures (sp_daily_transaction_summary & sp_customer_balance_snapshot).',
+        impact: 'Consolidated disparate banking data into a single source of truth, eliminated manual reporting bottlenecks, enabled automated daily liquidity and throughput tracking for Finance, and provided instant "Customer 360" balance snapshots for Customer Service.',
+        tags: ['Python', 'SQL Server', 'Pandas', 'Pyodbc', 'Snowflake Schema', 'ETL Pipeline'],
+        repoUrl: 'https://github.com/Maulanaaz/end-to-end-etl-pipeline-idxpartners/tree/main'
       },
       'ag-news': {
         role: 'Data Scientist • NLP',
